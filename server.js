@@ -1,5 +1,21 @@
-const app = require('./src/app'); // import the instance of server from app.js
+require("dotenv").config();
 
-app.listen(8080, () => {
-    console.log('Server is running on port 8080');
-})
+const app = require("./src/app");
+const connectMongoDB = require("./src/db/db");
+
+const PORT = process.env.PORT || 8080;
+
+const startServer = async () => {
+  try {
+    await connectMongoDB();
+
+    app.listen(PORT, () => {
+      console.log(`Server is running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Database connection failed:", error.message);
+    process.exit(1);
+  }
+};
+
+startServer();

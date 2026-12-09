@@ -1,12 +1,13 @@
 const express = require('express');
+const noteModel = require('./model/model.type');
 
 const app = express(); // store the instance of server and store in a varible
 app.use(express.json()); // it's a work as a middleware to parse the incoming request body in JSON format and make it available in req.body
 
-const notes = [];
 
-app.post('/notes', (req, res) => {
-    notes.push(req.body);
+app.post('/notes', async (req, res) => {
+    const data = req.body;
+    await noteModel.create(data);
     res.status(201).json({
         message: "Notes created successfully"
     })
